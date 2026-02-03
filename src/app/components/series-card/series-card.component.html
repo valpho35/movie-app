@@ -1,0 +1,30 @@
+<div class="series-card" [routerLink]="['/series', series.id]">
+  <div class="series-poster">
+    <img [src]="series.posterUrl" [alt]="series.title" (error)="onImageError($event)">
+    <div class="series-rating">
+      ⭐ {{ series.rating?.toFixed(1) || '0.0' }}
+    </div>
+    <div class="series-status" [class.ongoing]="series.status === 'ongoing'">
+      {{ series.status === 'ongoing' ? 'В эфире' : 'Завершен' }}
+    </div>
+  </div>
+  
+  <div class="series-info">
+    <h3 class="series-title">{{ series.title }}</h3>
+    <div class="series-meta">
+      <span class="series-year">{{ series.releaseYear }}</span>
+      <span class="series-seasons">{{ series.totalSeasons }} сезон</span>
+    </div>
+    <div class="series-genres">
+      <span *ngFor="let genre of series.genres.slice(0, 2)" class="genre-tag">
+        {{ genre }}
+      </span>
+      <span *ngIf="series.genres.length > 2" class="more-tag">
+        +{{ series.genres.length - 2 }}
+      </span>
+    </div>
+    <p class="series-description">
+      {{ series.description | slice:0:100 }}...
+    </p>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<header class="header" role="banner">
+  <div class="container">
+    <div class="brand">
+      <a routerLink="/" class="logo-link" aria-label="Домашний кинотеатр - Главная страница">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">Домашний кинотеатр</span>
+      </a>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Основная навигация">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/" 
+             routerLinkActive="active" 
+             [routerLinkActiveOptions]="{exact: true}"
+             class="nav-link">
+            Главная
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/movies" 
+             routerLinkActive="active" 
+             class="nav-link">
+            Фильмы
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/series" 
+             routerLinkActive="active" 
+             class="nav-link">
+            Сериалы
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/new" 
+             routerLinkActive="active" 
+             class="nav-link">
+            Новинки
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="search-container">
+      <app-search-bar *ngIf="false"></app-search-bar>
+    </div>
+
+    <button 
+      class="menu-toggle" 
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-label="Переключить меню">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" [class.open]="isMenuOpen">
+    <div class="mobile-nav">
+      <a routerLink="/" 
+         routerLinkActive="active" 
+         [routerLinkActiveOptions]="{exact: true}"
+         class="mobile-nav-link"
+         (click)="isMenuOpen = false">
+        Главная
+      </a>
+      <a routerLink="/movies" 
+         routerLinkActive="active" 
+         class="mobile-nav-link"
+         (click)="isMenuOpen = false">
+        Фильмы
+      </a>
+      <a routerLink="/series" 
+         routerLinkActive="active" 
+         class="mobile-nav-link"
+         (click)="isMenuOpen = false">
+        Сериалы
+      </a>
+      <a routerLink="/new" 
+         routerLinkActive="active" 
+         class="mobile-nav-link"
+         (click)="isMenuOpen = false">
+        Новинки
+      </a>
+    </div>
+  </div>
+</header>

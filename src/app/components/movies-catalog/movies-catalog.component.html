@@ -1,0 +1,56 @@
+<div class="movies-catalog">
+  <div class="container">
+    <h1 class="page-title">🎬 Каталог фильмов</h1>
+  
+    <div class="search-section">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+        placeholder="Поиск фильмов..."
+        class="search-input">
+    </div>
+
+    <div class="genres-section">
+      <div class="genre-list">
+        <button
+          *ngFor="let genre of genres"
+          [class.active]="selectedGenre === genre"
+          (click)="selectedGenre = genre; onGenreChange()"
+          class="genre-btn">
+          {{ genre }}
+        </button>
+      </div>
+      <button (click)="clearFilters()" class="clear-filters">
+        Сбросить фильтры
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Загрузка фильмов...</p>
+    </div>
+
+    <div *ngIf="error && !loading" class="error">
+      <p>{{ error }}</p>
+      <button (click)="loadMovies()">Попробовать снова</button>
+    </div>
+ 
+    <div *ngIf="!loading && !error">
+      <div class="results-info">
+        <h2>Найдено фильмов: {{ filteredMovies.length }}</h2>
+        <div *ngIf="filteredMovies.length === 0" class="no-results">
+          <p>По вашему запросу ничего не найдено</p>
+          <button (click)="clearFilters()">Показать все фильмы</button>
+        </div>
+      </div>
+
+      <div *ngIf="filteredMovies.length > 0" class="movies-grid">
+        <app-movie-card
+          *ngFor="let movie of filteredMovies"
+          [movie]="movie">
+        </app-movie-card>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="home-page">
+  <section class="hero-section" [style.backgroundImage]="'url(' + backgroundImage + ')'">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>🎬 Добро пожаловать в домашний кинотеатр!</h1>
+      <p class="hero-subtitle">
+        У нас вы найдете сотни кинокартин известных кинорежиссеров и оскароносных актеров.
+        А также самые популярные сериалы со всего мира.
+      </p>
+      <div class="content-wrapper">
+        <div class="cards-container">
+          <div class="nav-cards">
+            <a routerLink="/movies" class="nav-card movie-card">
+              <div class="nav-card-icon">🎬</div>
+              <h3>Каталог фильмов</h3>
+              <p>Более 1000 фильмов всех жанров</p>
+            </a>
+            <a routerLink="/series" class="nav-card series-card">
+              <div class="nav-card-icon">📺</div>
+              <h3>Каталог сериалов</h3>
+              <p>500+ сериалов со всех студий</p>
+            </a>
+            <a routerLink="/new" class="nav-card new-card">
+              <div class="nav-card-icon">🔥</div>
+              <h3>Новинки</h3>
+              <p>Самые свежие релизы и премьеры</p>
+            </a>
+          </div>
+        </div>
+        <div class="image-container">
+          <img src="../../../assets/cinema-png.png" alt="Кинотеатр" class="cinema-image">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

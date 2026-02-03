@@ -1,0 +1,73 @@
+<div class="movie-detail-container">
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Загрузка фильма...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error">
+    <h2>{{ error }}</h2>
+    <button (click)="goBack()" class="back-btn">← Вернуться к списку фильмов</button>
+  </div>
+
+  <div *ngIf="movie && !loading" class="movie-content">
+    <div class="movie-navigation">
+      <button (click)="goBack()" class="back-btn">
+        Назад к списку
+      </button>
+    </div>
+
+    <div class="movie-main">
+      <div class="movie-poster-container">
+        <img [src]="movie.posterUrl" [alt]="movie.title" class="movie-poster">
+        <div class="poster-overlay">
+          <div class="movie-rating-large">
+            ⭐ {{ movie.rating.toFixed(1) }}
+          </div>
+          <button *ngIf="movie.trailerUrl" (click)="playTrailer()" class="trailer-btn">
+            ▶ Смотреть трейлер
+          </button>
+        </div>
+      </div>
+
+      <div class="movie-info-container">
+        <h1 class="movie-title">{{ movie.title }}</h1>
+        <div class="movie-year">{{ movie.year }}</div>
+
+        <div class="movie-meta">
+          <div class="meta-item">
+            <span class="meta-label">Режиссер:</span>
+            <span class="meta-value">{{ movie.director }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Длительность:</span>
+            <span class="meta-value">🕐 {{ formatDuration(movie.duration) }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Страна:</span>
+            <span class="meta-value">{{ movie.country }}</span>
+          </div>
+        </div>
+
+        <div class="movie-genres">
+          <span *ngFor="let genre of movie.genre" class="genre-tag">
+            {{ genre }}
+          </span>
+        </div>
+
+        <div class="movie-description">
+          <h3>Описание</h3>
+          <p>{{ movie.description }}</p>
+        </div>
+
+        <div class="movie-actions">
+          <button class="action-btn watch-btn">
+            ▶ Смотреть фильм
+          </button>
+          <button class="action-btn favorite-btn">
+            ❤️ В избранное
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

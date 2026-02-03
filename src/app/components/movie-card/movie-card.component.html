@@ -1,0 +1,15 @@
+<div class="movie-card" [routerLink]="['/movies', movie.id]">
+  <img [src]="movie.posterUrl" [alt]="movie.title" class="movie-poster">
+  <div class="movie-info">
+    <h3 class="movie-title">{{ movie.title }}</h3>
+    <p class="movie-year">{{ movie.year }}</p>
+    <p class="movie-rating">⭐ {{ movie.rating.toFixed(1) }}</p>
+    <div class="movie-genres">
+      <span *ngFor="let genre of movie.genre" class="genre-tag">
+        {{ genre }}
+      </span>
+    </div>
+    <p class="movie-director">{{ movie.director }}</p>
+    <p class="movie-description">{{ movie.description }}...</p>
+  </div>
+</div>

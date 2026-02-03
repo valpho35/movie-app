@@ -1,0 +1,79 @@
+<div class="series-detail">
+  <div class="container">
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Загрузка сериала...</p>
+    </div>
+
+    <div *ngIf="error && !loading" class="error">
+      <h2>{{ error }}</h2>
+      <button (click)="goBack()" class="back-btn">← Вернуться к списку сериалов</button>
+    </div>
+
+    <div *ngIf="series && !loading" class="series-content">
+      <button (click)="goBack()" class="back-btn">
+        Назад к списку
+      </button>
+      
+      <div class="series-main">
+        <div class="series-poster-container">
+          <img [src]="series.posterUrl" [alt]="series.title" class="series-poster">
+          <div class="poster-overlay">
+            <div class="series-rating-large">
+              ⭐ {{ series.rating?.toFixed(1) || '0.0' }}
+            </div>
+            <button *ngIf="series.trailerUrl" (click)="playTrailer()" class="trailer-btn">
+              ▶ Смотреть трейлер
+            </button>
+          </div>
+        </div>
+        
+        <div class="series-info-container">
+          <h1 class="series-title">{{ series.title }}</h1>
+          <div class="series-year">{{ series.releaseYear }}</div>
+          
+          <div class="series-meta">
+            <div class="meta-item">
+              <span class="meta-label">Сезонов:</span>
+              <span class="meta-value">{{ series.totalSeasons }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Эпизодов:</span>
+              <span class="meta-value">{{ series.totalEpisodes }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Статус:</span>
+              <span class="meta-value" [class.ongoing]="series.status === 'ongoing'">
+                {{ series.status === 'ongoing' ? 'В эфире' : 'Завершен' }}
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Страна:</span>
+              <span class="meta-value">{{ series.country }}</span>
+            </div>
+          </div>
+          
+          <div class="series-genres">
+            <span *ngFor="let genre of series.genres" class="genre-tag">
+              {{ genre }}
+            </span>
+          </div>
+          
+          <div class="series-description">
+            <h3>Описание</h3>
+            <p>{{ series.description }}</p>
+          </div>
+          
+          <div class="series-actions">
+            <button class="action-btn watch-btn">
+              ▶ Смотреть сериал
+            </button>
+            <button class="action-btn favorite-btn">
+              ❤️ В избранное
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
